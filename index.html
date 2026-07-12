@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Step Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="form-panel" aria-labelledby="formTitle">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Application Form</p>
+          <h1 id="formTitle">Tell us about yourself</h1>
+        </div>
+        <div class="save-status" id="saveStatus" aria-live="polite">Ready</div>
+      </header>
+
+      <div class="progress-wrap" aria-label="Form progress">
+        <div class="progress-meta">
+          <span id="stepLabel">Step 1 of 4</span>
+          <span id="progressPercent">25%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <ol class="step-list" aria-label="Steps">
+        <li class="step-marker active" data-step="0">Profile</li>
+        <li class="step-marker" data-step="1">Contact</li>
+        <li class="step-marker" data-step="2">Preferences</li>
+        <li class="step-marker" data-step="3">Review</li>
+      </ol>
+
+      <form id="multiStepForm" novalidate>
+        <div class="steps-viewport">
+          <fieldset class="form-step active" data-step="0">
+            <legend>Profile</legend>
+            <div class="field-grid">
+              <label>
+                Full name
+                <input type="text" name="fullName" autocomplete="name" required>
+                <span class="field-error"></span>
+              </label>
+              <label>
+                Date of birth
+                <input type="date" name="birthDate" required>
+                <span class="field-error"></span>
+              </label>
+              <label class="wide">
+                Role you are applying for
+                <input type="text" name="role" placeholder="Frontend Developer" required>
+                <span class="field-error"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="1">
+            <legend>Contact</legend>
+            <div class="field-grid">
+              <label>
+                Email address
+                <input type="email" name="email" autocomplete="email" required>
+                <span class="field-error"></span>
+              </label>
+              <label>
+                Phone number
+                <input type="tel" name="phone" autocomplete="tel" required>
+                <span class="field-error"></span>
+              </label>
+              <label class="wide">
+                City
+                <input type="text" name="city" autocomplete="address-level2" required>
+                <span class="field-error"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="2">
+            <legend>Preferences</legend>
+            <div class="field-grid">
+              <label>
+                Preferred start date
+                <input type="date" name="startDate" required>
+                <span class="field-error"></span>
+              </label>
+              <label>
+                Work mode
+                <select name="workMode" required>
+                  <option value="">Select one</option>
+                  <option value="Remote">Remote</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="On-site">On-site</option>
+                </select>
+                <span class="field-error"></span>
+              </label>
+              <label class="wide">
+                Short note
+                <textarea name="note" rows="4" placeholder="Share your goals for this opportunity" required></textarea>
+                <span class="field-error"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step review-step" data-step="3">
+            <legend>Review</legend>
+            <div class="summary-grid" id="summaryGrid" aria-live="polite"></div>
+            <div class="success-message" id="successMessage" role="status"></div>
+          </fieldset>
+        </div>
+
+        <footer class="form-actions">
+          <button type="button" class="ghost-button" id="clearButton">Clear</button>
+          <div class="nav-actions">
+            <button type="button" class="secondary-button" id="prevButton">Previous</button>
+            <button type="button" class="primary-button" id="nextButton">Next</button>
+            <button type="submit" class="primary-button submit-button" id="submitButton">Submit</button>
+          </div>
+        </footer>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
